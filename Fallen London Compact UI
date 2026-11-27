@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Fallen London Compact UI
 @namespace      http://www.fallenlondon.com
-@version        2.5.2
+@version        2.5.3
 @description    A Fallen London userstyle with several options that compact the UI.
 @author         Sacchi Hikaru
 @preprocessor stylus
@@ -401,7 +401,7 @@
                     .modal--gate-storylet__content:not(:has(.media--branch ~ .media--branch ~ .media--branch)) .media--branch,
                     #main:has(#tth_info_display) .tab-content__bordered-container:not(:has(.storylet ~ .storylet ~ .storylet ~ .storylet)) .storylet{
                         width: calc(50% - 0.5rem) !important;
-                    }
+                    }                 
 
                     /* If there are specifically three storylet/branches, defaults to tripled instead of quadrupled.  EXTENSION INTEGRATION: Attempts to account for the fact that Fallen London Timekeeper uses the storylet class by creating an additional rule with #tth_info_display. */
                     .tab-content__bordered-container:not(:has(.media--branch ~ .media--branch ~ .media--branch ~ .media--branch)) .media--branch,
@@ -586,10 +586,18 @@
         .storylet__left {
             transform: scale(0.8, 1);
             padding-right: 0px;
-            margin-left: -0.5rem;
             margin-top: -0.25rem;
-            margin-right: 0rem;
             margin-bottom: -10px;
+        }
+        
+        .branch__left {
+            margin-left: -0.5rem;
+            margin-right: 0rem;
+        }
+        
+        .storylet__left {
+            margin-left: -0.75rem;
+            margin-right: -0.2rem;
         }
 
 
@@ -641,7 +649,7 @@
 
     /* EXTENSION INTEGRATION -- Ensures that other changes in this stylesheet don't conflict with the FL Time Keeper Extension. TURNING THEM ON IF YOU DO NOT USE THE EXTENSION MIGHT CAUSE ISSUES.*/
     if(fl-timekeeper) {
-        .cards + .storylet_favourite{
+        .content .general-container__row .col-primary #main .tab-content__bordered-container .cards + .storylet_favourite:has(#tth_info_display){
             width: 100% !important;
         }
 
