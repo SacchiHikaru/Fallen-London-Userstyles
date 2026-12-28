@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Fallen London Compact UI
 @namespace      http://www.fallenlondon.com
-@version        2.5.3
+@version        2.5.4
 @description    A Fallen London userstyle with several options that compact the UI.
 @author         Sacchi Hikaru
 @preprocessor stylus
@@ -35,7 +35,13 @@
 @var checkbox remove-preview "Remove Storylet Preview Text" 0
 @var checkbox side-by-side-myself "Side-by-side Myself Qualities" 0
 @var checkbox doubled-agents "Doubled Agents" 0
-@var checkbox working-agents "Include Doubled Working Agents" 0
+
+@var select working-agents "Include Doubled Working Agents" {
+    "Disabled": "none",
+    "Enabled": "double",
+    "Automatic": "auto"
+}
+
 @var checkbox one-row-agents "Single Row for Agent Stats" 0
 @var checkbox SM-EPA-integrated "Small Mercies EPA Tracker Integrated" 0
 @var checkbox fl-timekeeper "FL Time Keeper Compatibility" 0
@@ -271,7 +277,7 @@
         div:has(.branch.plans_separator),
         #main .tab-content__bordered-container:not(:has(.media--branch ~ .media--branch)) .media--branch,
         #main .tab-content__bordered-container:not(:has(.storylet ~ .storylet)) .storylet,
-        #main:has(#tth_info_display) .tab-content__bordered-container:not(:has(.storylet ~ .storylet ~ .storylet)) .storylet,
+        .general-container__row .col-primary #main:has(#tth_info_display) .tab-content__bordered-container:not(:has(.storylet ~ .storylet ~ .storylet)) .storylet,
         #main .modal--gate-storylet__content:not(:has(.media--branch ~ .media--branch)) .media--branch,
         .modal-dialog__overlay .modal-dialog .modal__content {
             width: 100% !important;
@@ -300,7 +306,7 @@
             .media--branch,
             .media.storylet,
             .persistent {
-                width: calc(33% - 0.5rem);
+                width: calc(33.3% - 0.5rem);
                 margin-left: .25rem;
                 margin-right: .25rem;
             }
@@ -338,7 +344,7 @@
             .tab-content__bordered-container:not(:has(.storylet ~ .storylet ~ .storylet ~ .storylet)) .storylet,
             .modal--gate-storylet__content:not(:has(.media--branch ~ .media--branch ~ .media--branch ~ .media--branch)) .media--branch,
             #main:has(#tth_info_display) .tab-content__bordered-container:not(:has(.storylet ~ .storylet ~ .storylet ~ .storylet ~ .storylet)) .storylet{
-                width: calc(33% - 0.5rem);
+                width: calc(33.3% - 0.5rem);
             }
         }
 
@@ -381,7 +387,7 @@
                     .tab-content__bordered-container:not(:has(.storylet ~ .storylet ~ .storylet)) .storylet,
                     .modal--gate-storylet__content:not(:has(.media--branch ~ .media--branch ~ .media--branch)) .media--branch,
                     #main:has(#tth_info_display) .tab-content__bordered-container:not(:has(.storylet ~ .storylet ~ .storylet ~ .storylet)) .storylet{
-                        width: calc(50% - 0.5rem);
+                        width: calc(50% - 0.5rem) !important;
                     }
                 }
                 
@@ -393,23 +399,24 @@
                         width: calc(25% - 0.5rem);
                         margin-left: .25rem;
                         margin-right: .25rem;
-                    }
-
-                    /* If there are only two storylet/branches, defaults to doubled instead of quadrupled. EXTENSION INTEGRATION: Attempts to account for the fact that Fallen London Timekeeper uses the storylet class by creating an additional rule with #tth_info_display. */
-                    .tab-content__bordered-container:not(:has(.media--branch ~ .media--branch ~ .media--branch)) .media--branch,
-                    .tab-content__bordered-container:not(:has(.storylet ~ .storylet ~ .storylet)) .storylet,
-                    .modal--gate-storylet__content:not(:has(.media--branch ~ .media--branch ~ .media--branch)) .media--branch,
-                    #main:has(#tth_info_display) .tab-content__bordered-container:not(:has(.storylet ~ .storylet ~ .storylet ~ .storylet)) .storylet{
-                        width: calc(50% - 0.5rem) !important;
-                    }                 
+                    }               
+                    
 
                     /* If there are specifically three storylet/branches, defaults to tripled instead of quadrupled.  EXTENSION INTEGRATION: Attempts to account for the fact that Fallen London Timekeeper uses the storylet class by creating an additional rule with #tth_info_display. */
                     .tab-content__bordered-container:not(:has(.media--branch ~ .media--branch ~ .media--branch ~ .media--branch)) .media--branch,
                     .tab-content__bordered-container:not(:has(.storylet ~ .storylet ~ .storylet ~ .storylet)) .storylet,
                     .modal--gate-storylet__content:not(:has(.media--branch ~ .media--branch ~ .media--branch ~ .media--branch)) .media--branch,
                     #main:has(#tth_info_display) .tab-content__bordered-container:not(:has(.storylet ~ .storylet ~ .storylet ~ .storylet ~ .storylet)) .storylet{
-                        width: calc(33% - 0.5rem);
+                        width: calc(33.3% - 0.5rem);
                     }
+                    
+                    /* If there are only two storylet/branches, defaults to doubled instead of quadrupled. EXTENSION INTEGRATION: Attempts to account for the fact that Fallen London Timekeeper uses the storylet class by creating an additional rule with #tth_info_display. */
+                    .tab-content__bordered-container:not(:has(.media--branch ~ .media--branch ~ .media--branch)) .media--branch,
+                    .tab-content__bordered-container:not(:has(.storylet ~ .storylet ~ .storylet)) .storylet,
+                    .modal--gate-storylet__content:not(:has(.media--branch ~ .media--branch ~ .media--branch)) .media--branch,
+                    #main:has(#tth_info_display) .tab-content__bordered-container:not(:has(.storylet ~ .storylet ~ .storylet ~ .storylet)) .storylet{
+                        width: calc(50% - 0.5rem) !important;
+                    } 
                 }
             }
         }
@@ -907,7 +914,7 @@
         /* If your monitor is 1080p, defaults to three qualities side-by-side, instead of two.*/
         @media (min-width: 1900px) {
             .quality-group ul li {
-                width: calc(33% - .4rem);
+                width: calc(33.3% - .4rem);
                 padding-left: .2rem;
                 padding-right: .2rem;
             }
@@ -1083,12 +1090,25 @@
             margin: .5rem 0 .2rem;
         }
 
-        if(working-agents) {
+        if(working-agents=="double") {
             /* Makes working agents also do the two-by-two setup of the free agents. Can look really wonky on lower resolutions.*/
             .working-agent {
                 width: calc(50% - .5rem);
                 margin-right: .5rem;
                 margin-top: .5rem
+            }
+        }
+        
+        /* Automatic option makes working agents doubled only when your monitor resolution is 1080p or higher. Good for people who juggle multiple monitors.*/
+        if(working-agents=="auto"){
+            if(widen-game) {
+                @media (min-width: 1900px){
+                    .working-agent {
+                        width: calc(50% - .5rem);
+                        margin-right: .5rem;
+                        margin-top: .5rem
+                    } 
+                }
             }
         }
     }
